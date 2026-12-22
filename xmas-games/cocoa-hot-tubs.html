@@ -1,0 +1,27 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>☕ Hot Cocoa Hot Tubs</title><link rel="stylesheet" href="xmas-2026.css"><link rel="stylesheet" href="xmas-festive.css"></head>
+<body data-game="cocoa-hot-tubs">
+<main>
+    <a href="xmas-games-index.html">← Back to games</a>
+    <header class="hero">
+        <p>Mrs Claus's hot tub hire</p>
+        <h1>☕ Hot Cocoa Hot Tubs</h1>
+        <span aria-hidden="true">✦ ✦ ✦</span>
+    </header>
+    <section id="intro">
+        <h2>A well-earned winter warmer</h2>
+        <p>Mrs Claus is starting a hot tub hire service so the elves can unwind after the Christmas rush, with a mug of hot cocoa on the side.</p>
+        <p>She needs your help setting up bookings, hire days and prices. Put your hot tub knowledge to the test and get the service ready for its first customers!</p>
+        <button id="start" type="button">Start the quiz</button>
+    </section>
+    <div id="game" aria-live="polite" tabindex="-1" hidden></div>
+</main>
+<script src="xmas-2026.js"></script>
+<script>
+document.getElementById('start').onclick=()=>{
+    document.getElementById('intro').hidden=true;
+    const game=document.getElementById('game');
+    game.hidden=false;
+    game.focus();
+};
+</script>
+</body></html>
