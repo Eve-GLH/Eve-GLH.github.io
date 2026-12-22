@@ -1,0 +1,9 @@
+body{margin:0;background:#0f3d2e;color:#1d2420;font:17px/1.55 Verdana,sans-serif}
+main{max-width:640px;margin:auto;padding:16px}
+main>a{color:#ffe7a8}h1{color:#fff;font-family:Georgia,serif;text-align:center}
+#game,#intro{background:#fffaf0;border-radius:14px;padding:20px;border-top:12px solid transparent;border-image:repeating-linear-gradient(45deg,#c0262d 0 12px,#fff 12px 24px) 12}
+button{font:inherit;display:block;width:100%;text-align:left;margin:8px 0;padding:11px;border:2px solid #0f3d2e;border-radius:8px;background:#fff;color:inherit;cursor:pointer}
+button:focus-visible{outline:3px solid #e3a81b}
+.on{background:#ffe7a8}.no{background:#f6cccc}.yes{background:#cdeccd}
+.tabs{display:flex;flex-wrap:wrap;gap:6px}.tabs button{width:auto;margin:0}
+.note{border-left:4px solid #c0262d;padding-left:12px}

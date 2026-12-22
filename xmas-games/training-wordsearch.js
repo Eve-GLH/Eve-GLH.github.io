@@ -38,14 +38,16 @@ const GRID_SIZE = 20;
 const grid = [];
 const placedWords = [];
 const foundWords = new Set();
+let randomState = 20261795; // Keep the puzzle identical for every player.
 
 function randomInt(max) {
-  return Math.floor(Math.random() * max);
+  randomState = (Math.imul(1664525, randomState) + 1013904223) >>> 0;
+  return Math.floor(randomState / 0x100000000 * max);
 }
 
 function shuffle(arr) {
   for (let i = arr.length - 1; i > 0; i--) {
-    const j = Math.floor(Math.random() * (i + 1));
+    const j = randomInt(i + 1);
     [arr[i], arr[j]] = [arr[j], arr[i]];
   }
   return arr;
@@ -102,7 +104,9 @@ function fillGrid() {
   }
   // Place all words
   for (const { word } of WORDS_AND_CLUES) {
-    placeWord(word.toUpperCase());
+    if (!placeWord(word.toUpperCase())) {
+      throw new Error(`Could not place word: ${word}`);
+    }
   }
   // Fill empty cells
   const alphabet = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';

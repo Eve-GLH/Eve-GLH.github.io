@@ -1,0 +1,27 @@
+<!doctype html><html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>🔎 Elf Detective</title><link rel="stylesheet" href="xmas-2026.css"><link rel="stylesheet" href="xmas-festive.css"></head>
+<body data-game="elf-detective">
+<main>
+    <a href="xmas-games-index.html">← Back to games</a>
+    <header class="hero">
+        <p>North Pole case files</p>
+        <h1>🔎 Elf Detective</h1>
+        <span aria-hidden="true">✦ ✦ ✦</span>
+    </header>
+    <section id="intro">
+        <h2>A Christmas mystery awaits</h2>
+        <p>Customers are calling with problems on their websites, and the Elf Detective needs your help!</p>
+        <p>Investigate the clues, choose what to check and help solve each case before Christmas.</p>
+        <button id="start" type="button">Start investigating</button>
+    </section>
+    <div id="game" aria-live="polite" tabindex="-1" hidden></div>
+</main>
+<script src="xmas-2026.js"></script>
+<script>
+document.getElementById('start').onclick=()=>{
+    document.getElementById('intro').hidden=true;
+    const game=document.getElementById('game');
+    game.hidden=false;
+    game.focus();
+};
+</script>
+</body></html>

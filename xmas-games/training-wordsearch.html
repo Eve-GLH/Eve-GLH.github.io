@@ -5,125 +5,155 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Training Wordsearch</title>
     <style>
-                .back-home {
-                    position: absolute;
-                    top: 24px;
-                    left: 32px;
-                    background: #d3d6db;
-                    color: #111;
-                    font-weight: 600;
-                    font-size: 1.05em;
-                    padding: 10px 22px 10px 16px;
-                    border-radius: 8px;
-                    text-decoration: none;
-                    box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-                    border: 2px solid #b0b3b8;
-                    transition: background 0.2s, color 0.2s, border 0.2s, transform 0.15s;
-                    z-index: 100;
-                }
-                .back-home:hover {
-                    background: #b0b3b8;
-                    color: #0a1628;
-                    border: 2px solid #ffd700;
-                    transform: translateY(-2px) scale(1.03);
-                }
+        * { box-sizing: border-box; }
         body {
-            font-family: 'Arial', 'Segoe UI', Arial, sans-serif;
-            background: linear-gradient(to bottom, #0a1628, #1a2844);
+            margin: 0;
             min-height: 100vh;
-            padding: 40px 20px;
-            color: #fff;
+            padding: 24px 20px 60px;
+            font-family: 'Arial', 'Segoe UI', sans-serif;
+            color: #fff9e8;
+            background-color: #142b25;
+            background-image: linear-gradient(rgba(7,28,24,.82), rgba(7,28,24,.92)), url('images/santas-workshop-bg.jpg');
+            background-position: center top;
+            background-size: cover;
+            background-attachment: fixed;
         }
+        .back-home {
+            display: inline-block;
+            max-width: 1200px;
+            margin: 0 auto 16px;
+            padding: 7px 0;
+            color: #fff4d2;
+            font-weight: 600;
+            text-decoration: none;
+        }
+        .back-home:hover { text-decoration: underline; }
+        .back-home:focus-visible { outline: 3px solid #eac67b; outline-offset: 3px; }
         .container {
+            position: relative;
+            overflow: hidden;
             max-width: 1200px;
             margin: 0 auto;
-            background: rgba(20, 28, 48, 0.98);
-            border-radius: 16px;
-            box-shadow: 0 4px 24px rgba(0,0,0,0.18);
-            padding: 32px 24px 24px 24px;
+            padding: 32px 24px 24px;
+            background: #15362b;
+            border: 1px solid #bba06a;
+            border-radius: 18px;
+            box-shadow: 0 16px 45px #0006;
+        }
+        .container::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 9px;
+            background: repeating-linear-gradient(45deg, #a9232a 0 12px, #fff8eb 12px 24px);
+        }
+        .eyebrow {
+            margin: 0;
+            color: #ffe4a0;
+            text-align: center;
+            text-transform: uppercase;
+            letter-spacing: .18em;
+            font-size: .75em;
+            font-weight: bold;
         }
         h1 {
             text-align: center;
-            color: #ffd700;
-            margin-bottom: 10px;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+            color: #fff9e8;
+            margin: 8px 0 10px;
+            font: 700 clamp(2rem, 5vw, 3.5rem)/1.1 Georgia, serif;
+            text-shadow: 0 3px 12px #0009;
         }
         .instructions {
             text-align: center;
             margin-bottom: 24px;
-            color: #e0e0e0;
+            line-height: 1.5;
+            color: #f5ebd6;
         }
         .wordsearch-wrapper {
             display: flex;
-            flex-direction: row;
-            flex-wrap: nowrap;
-            gap: 32px;
+            gap: 24px;
             justify-content: center;
             align-items: flex-start;
         }
         .clues {
-            max-width: 420px;
-            min-width: 320px;
+            flex: 0 1 380px;
+            min-width: 270px;
             margin: 0;
-            background: none;
-            border-radius: 10px;
-            padding: 0;
-            box-shadow: none;
             order: 1;
         }
         .clue {
             margin: 8px 0;
             padding: 12px 16px;
-            background: #d3d6db;
+            background: #fff8e9;
             border-radius: 8px;
             font-size: 1em;
-            color: #111;
+            line-height: 1.4;
+            color: #203b2e;
             font-weight: 500;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.07);
-            border: 1.5px solid #8a8d91;
+            border: 1px solid #dcc9a4;
             transition: background 0.2s, color 0.2s, border 0.2s;
-            cursor: pointer;
         }
         .clue.found {
-            background: #aaa;
-            color: #111;
-            border: 1.5px solid #b0ffb0;
+            background: #cdeccd;
+            color: #1c3c28;
+            border-color: #78b887;
             text-decoration: line-through;
         }
         .grid {
             display: grid;
-            grid-template-columns: repeat(20, 36px);
-            grid-template-rows: repeat(20, 36px);
-            gap: 2px;
-            background: #1a2844;
+            grid-template-columns: repeat(20, minmax(0, 1fr));
+            flex: 1 1 774px;
+            width: 100%;
+            max-width: 774px;
+            min-width: 0;
+            container-type: inline-size;
+            gap: clamp(1px, .2vw, 2px);
+            background: #a9232a;
             border-radius: 8px;
             padding: 8px;
-            box-shadow: 0 2px 8px rgba(0,0,0,0.18);
             order: 2;
         }
         .cell {
-            width: 36px;
-            height: 36px;
-            background: #d3d6dd;
+            width: 100%;
+            aspect-ratio: 1;
+            background: #fff8e9;
             border-radius: 4px;
             display: flex;
             align-items: center;
             justify-content: center;
-            font-size: 1.1em;
+            font-size: clamp(.25rem, 3cqw, 1.1rem);
+            line-height: 1;
             font-weight: bold;
             cursor: pointer;
             user-select: none;
-            color: #111;
+            color: #203b2e;
             box-shadow: 0 1px 2px rgba(0,0,0,0.10);
             transition: background 0.2s, color 0.2s;
         }
         .cell.selected {
-            background: #c41e3a;
+            background: #a9232a;
             color: #fff;
+            box-shadow: inset 0 0 0 2px #fff3d4;
         }
         .cell.found {
-            background: #4caf50;
+            background: #21683f;
             color: #fff;
+        }
+        @media (prefers-color-scheme: dark) {
+            .clue, .cell {
+                background: #294438;
+                color: #fff8e9;
+            }
+            .clue { border-color: #66836c; }
+            .clue.found {
+                background: #365b40;
+                color: #fff8e9;
+                border-color: #8fc29a;
+            }
+            .cell.selected { background: #a9232a; color: #fff; }
+            .cell.found { background: #21683f; color: #fff; }
         }
         @media (max-width: 900px) {
             .wordsearch-wrapper {
@@ -131,16 +161,22 @@
                 align-items: center;
             }
             .clues {
-                max-width: 100%;
+                flex: auto;
+                width: 100%;
                 min-width: 0;
-                margin-bottom: 24px;
             }
+            .grid { flex: none; }
+        }
+        @media (max-width: 480px) {
+            body { padding: 16px 12px 40px; }
+            .container { padding: 28px 14px 18px; }
         }
     </style>
 </head>
 <body>
     <a href="xmas-games-index.html" class="back-home">← Back To Home</a>
     <div class="container">
+        <p class="eyebrow">North Pole training games</p>
         <h1>🎄 Training Wordsearch 🎄</h1>
         <div class="instructions">
             Find the training words in the grid!<br>
